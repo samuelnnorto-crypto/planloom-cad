@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Planloom | 18 architectural symbols</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="plan.css">
+<style>
+article{max-width:1170px;margin:35px auto;padding-inline:4vw}
+h1{margin-bottom:9px}p{color:var(--muted);line-height:1.5}
+section{margin:22px 0;display:flex;gap:20px;flex-wrap:wrap}
+#sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+figure{margin:0;background:white;padding:17px;border:1px solid var(--border);border-radius:7px}
+figure svg{height:160px;width:100%;padding:8px;overflow:visible}
+figcaption{display:grid;text-align:center;gap:4px;margin-top:14px}
+small{color:var(--muted);font:12px Mono}
+figure a:hover svg{background:#f6faff}
+@media(max-width:640px){#sheet{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}figure{padding:8px}figure svg{height:117px}small{font-size:10px}header{justify-content:space-between}header a{display:flex}}
+</style></head>
+<body><header><a class="logo" href="./"><img src="mark.svg" alt="">Planloom</a><a href="./">Open editor</a></header>
+<article><h1>18 blocks for a floor plan</h1><p>One design brief, six families. Select a drawing to edit and export it. Dimensions show the complete outline in millimetres.</p>
+<section><a href="samples/collection.dxf" download>Download DXF sheet</a><a href="samples/schedule.csv" download>Block schedule (CSV)</a><a href="samples/collection.json" download>Parameter list (JSON)</a></section>
+<div id="sheet"></div></article><script type="module">
+import {library,draw,defaults,artwork} from './geometry.mjs';
+const rows=await (await fetch('samples/collection.json')).json();
+document.getElementById('sheet').innerHTML=rows.map(({block,params,mirror=false})=>{
+  const s=library.find(v=>v.id===block),v={...defaults(s),...params},m=draw(s,v,mirror);
+  const link=new URLSearchParams({block,...v,mirror:+mirror});
+  return `<figure><a href="./?${link}"><svg viewBox="0 0 ${m.w} ${m.h}" aria-hidden="true">${artwork(m,1.25,true,true)}</svg><figcaption>${s.en}${mirror?' (mirrored)':''}<small>${+m.w.toFixed(1)} × ${+m.h.toFixed(1)} mm</small></figcaption></a></figure>`;
+}).join('');
+</script></body></html>

@@ -1,0 +1,20 @@
+[
+  {"block":"table","params":{"width":1400,"pairs":2}},
+  {"block":"table"},
+  {"block":"table","params":{"width":2600,"pairs":4,"depth":1100}},
+  {"block":"door"},
+  {"block":"door","mirror":true},
+  {"block":"door","params":{"angle":45,"width":800}},
+  {"block":"window","params":{"width":900,"bays":1}},
+  {"block":"window","params":{"width":1200,"bays":2}},
+  {"block":"window"},
+  {"block":"stairs","params":{"steps":8}},
+  {"block":"stairs"},
+  {"block":"stairs","params":{"width":1500,"steps":14}},
+  {"block":"sofa","params":{"width":1550,"seats":2}},
+  {"block":"sofa"},
+  {"block":"sofa","params":{"width":2900,"seats":4}},
+  {"block":"tree","params":{"diameter":2400,"lobes":7}},
+  {"block":"tree"},
+  {"block":"tree","params":{"diameter":5600,"lobes":13,"trunk":460}}
+]

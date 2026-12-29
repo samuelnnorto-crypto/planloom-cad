@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planloom | Parametric CAD blocks</title>
+<meta name="description" content="Build a custom architectural block in millimetres. Export editable DXF, vector SVG or transparent PNG on this device.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="plan.css">
+</head>
+<body>
+<header>
+  <div class="logo"><img src="mark.svg" alt="">Planloom</div>
+  <span class="tag" data-zh="参数化建筑图块">Parametric CAD blocks</span>
+  <button id="help" data-zh="导出说明">Export guide</button>
+  <a href="https://github.com/samuelnnorto-crypto/planloom-cad" target="_blank" rel="noopener" data-zh="源码">Source</a>
+  <button id="lang">中文</button>
+</header>
+<main>
+  <section class="picker">
+    <h2 data-zh="图块库">Block library</h2>
+    <div id="tiles"></div>
+  </section>
+  <section class="drawing">
+    <div class="title"><h1 id="title">Dining set</h1>
+    <button class="tool" id="share"><svg viewBox="0 0 24 24"><path d="m9 15 6-6m-8 2-2 2a4.24 4.24 0 0 0 6 6l2-2m-2-10 2-2a4.24 4.24 0 1 1 6 6l-2 2"/></svg><span data-zh="复制链接">Copy link</span></button>
+    </div>
+    <div id="stage">
+      <svg id="plan" xmlns="http://www.w3.org/2000/svg" role="img"></svg>
+      <span class="legend" id="legend"></span>
+      <div class="lens"><button id="less" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit to drawing">100%</button><button id="more" aria-label="Zoom in">+</button></div>
+    </div>
+    <div class="toggles">
+      <label><input id="dims" type="checkbox" checked><span data-zh="标注">Dimensions</span></label>
+      <label><input id="grid" type="checkbox" checked><span data-zh="网格">Grid</span></label>
+      <label><input id="flip" type="checkbox"><span data-zh="水平镜像">Mirror</span></label>
+      <span id="measure"></span>
+    </div>
+  </section>
+  <section class="controls">
+    <div class="row"><h2 data-zh="调整尺寸">Parameters</h2><button id="reset" data-zh="重置当前图块">Reset block</button></div>
+    <div id="fields"></div>
+  </section>
+  <section class="save" aria-label="Export">
+    <div class="file"><strong id="filename"></strong><span id="info"></span></div>
+    <div class="actions"><select id="format" aria-label="File format"><option>DXF</option><option>SVG</option><option>PNG</option></select>
+    <button id="download" class="primary"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-zh="导出图块">Export block</span></button></div>
+  </section>
+  <div class="set"><button id="all" data-zh="下载全部 6 个图块 (.dxf)">Download all 6 blocks (.dxf)</button></div>
+</main>
+<footer><span data-zh="平面图素材，仅用于示意。导入时选毫米。">Plan symbols for illustration. Import in millimetres.</span><a href="collection.html" data-zh="查看 18 个图块与明细表">Browse 18 blocks &amp; schedule</a></footer>
+<div id="msg" role="status"></div>
+<dialog>
+<h2 data-zh="导出说明">Export guide</h2>
+<p data-zh="预览中的橙色尺寸是外包框大小，可能包括椅子、墙垛或扇叶。滑块则调整单个构件。拖动画布可平移，点击缩放百分比可复位。">Orange dimensions measure the full outline, including chairs, jambs or leaves. Sliders adjust individual parts. Drag to pan and tap the zoom percentage to fit.</p>
+<p data-zh="DXF 包含可编辑的 R12 块，单位按毫米约定。插入点是外包框左下角。整套导出保留本次浏览中各图块的设置。">DXF contains editable R12 blocks. Set the import unit to millimetres. The lower left of the bounding box is the insertion point. The full sheet uses your current settings for each block.</p>
+<p data-zh="SVG 以毫米设置尺寸并保留少量描边边距。PNG 最长边 2400 像素，透明背景。网格、标注、平移和缩放都不会导出。图块仅作示意，不表示符合规范。">SVG uses millimetres with a small stroke margin. Transparent PNGs have a 2,400 px long edge. The grid, dimensions, pan and zoom are preview aids only. These symbols do not establish code compliance.</p>
+<form method="dialog"><button class="primary" data-zh="关闭">Close</button></form>
+</dialog>
+<script type="module" src="studio.mjs"></script>
+</body></html>
